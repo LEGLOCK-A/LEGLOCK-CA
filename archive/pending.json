@@ -712,32 +712,6 @@
   {
    "league": "NBA",
    "snapshotDate": "2026-11-28",
-   "pid": "6583",
-   "name": "Anthony Davis",
-   "team": "WSH",
-   "key": "steals",
-   "stat": "Steals",
-   "dir": "Under",
-   "line": 1.5,
-   "l5": [
-    3,
-    5
-   ],
-   "l10": [
-    8,
-    10
-   ],
-   "l20": [
-    13,
-    17
-   ],
-   "gameDate": "2026-11-28",
-   "opp": "ORL",
-   "pModel": 0.627
-  },
-  {
-   "league": "NBA",
-   "snapshotDate": "2026-11-28",
    "pid": "4592829",
    "name": "Quenton Jackson",
    "team": "IND",
@@ -14849,6 +14823,34 @@
     "pModel": 0.651,
     "value": 0,
     "result": "HIT"
+   },
+   {
+    "league": "NBA",
+    "snapshotDate": "2026-11-28",
+    "pid": "6583",
+    "name": "Anthony Davis",
+    "team": "WSH",
+    "key": "steals",
+    "stat": "Steals",
+    "dir": "Under",
+    "line": 1.5,
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     8,
+     10
+    ],
+    "l20": [
+     13,
+     17
+    ],
+    "gameDate": "2026-11-28",
+    "opp": "ORL",
+    "pModel": 0.627,
+    "value": null,
+    "result": "DNP"
    }
   ],
   "2026-11-29": [
