@@ -168,31 +168,6 @@
    "opp": "CHI"
   },
   {
-   "league": "NBA",
-   "snapshotDate": "2026-11-22",
-   "pid": "5174983",
-   "name": "Aday Mara",
-   "team": "OKC",
-   "key": "points",
-   "stat": "Points",
-   "dir": "Under",
-   "line": 12.5,
-   "l5": [
-    3,
-    5
-   ],
-   "l10": [
-    7,
-    10
-   ],
-   "l20": [
-    13,
-    16
-   ],
-   "gameDate": "2026-11-22",
-   "opp": "MIA"
-  },
-  {
    "league": "NFL",
    "snapshotDate": "2026-11-22",
    "pid": "4362921",
@@ -8792,6 +8767,33 @@
     ],
     "gameDate": "2026-11-22",
     "opp": "PIT",
+    "value": null,
+    "result": "DNP"
+   },
+   {
+    "league": "NBA",
+    "snapshotDate": "2026-11-22",
+    "pid": "5174983",
+    "name": "Aday Mara",
+    "team": "OKC",
+    "key": "points",
+    "stat": "Points",
+    "dir": "Under",
+    "line": 12.5,
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     7,
+     10
+    ],
+    "l20": [
+     13,
+     16
+    ],
+    "gameDate": "2026-11-22",
+    "opp": "MIA",
     "value": null,
     "result": "DNP"
    }
