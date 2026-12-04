@@ -509,32 +509,6 @@
   {
    "league": "NHL",
    "snapshotDate": "2026-11-28",
-   "pid": "3025540",
-   "name": "Casey DeSmith",
-   "team": "DAL",
-   "key": "saves",
-   "stat": "Saves",
-   "dir": "Over",
-   "line": 20.5,
-   "l5": [
-    3,
-    5
-   ],
-   "l10": [
-    5,
-    7
-   ],
-   "l20": [
-    5,
-    7
-   ],
-   "gameDate": "2026-11-28",
-   "opp": "UTA",
-   "pModel": 0.413
-  },
-  {
-   "league": "NHL",
-   "snapshotDate": "2026-11-28",
    "pid": "4065019",
    "name": "Brandon Hagel",
    "team": "TB",
@@ -1363,32 +1337,6 @@
    "gameDate": "2026-12-01",
    "opp": "COL",
    "pModel": 0.449
-  },
-  {
-   "league": "NHL",
-   "snapshotDate": "2026-12-01",
-   "pid": "3025540",
-   "name": "Casey DeSmith",
-   "team": "DAL",
-   "key": "saves",
-   "stat": "Saves",
-   "dir": "Over",
-   "line": 20.5,
-   "l5": [
-    3,
-    5
-   ],
-   "l10": [
-    5,
-    7
-   ],
-   "l20": [
-    5,
-    7
-   ],
-   "gameDate": "2026-12-01",
-   "opp": "SEA",
-   "pModel": 0.532
   },
   {
    "league": "NBA",
@@ -2251,84 +2199,6 @@
   {
    "league": "NBA",
    "snapshotDate": "2026-12-03",
-   "pid": "5041955",
-   "name": "Darryn Peterson",
-   "team": "UTAH",
-   "key": "totalRebounds",
-   "stat": "Rebounds",
-   "dir": "Under",
-   "line": 5.5,
-   "l5": [
-    4,
-    5
-   ],
-   "l10": [
-    7,
-    10
-   ],
-   "l20": [
-    15,
-    20
-   ],
-   "gameDate": "2026-12-03",
-   "opp": "POR",
-   "pModel": 0.697
-  },
-  {
-   "league": "NBA",
-   "snapshotDate": "2026-12-03",
-   "pid": "5105565",
-   "name": "Donovan Clingan",
-   "team": "POR",
-   "key": "steals",
-   "stat": "Steals",
-   "dir": "Over",
-   "line": 0.5,
-   "l5": [
-    2,
-    5
-   ],
-   "l10": [
-    7,
-    10
-   ],
-   "l20": [
-    11,
-    20
-   ],
-   "gameDate": "2026-12-03",
-   "opp": "UTAH",
-   "pModel": 0.593
-  },
-  {
-   "league": "NBA",
-   "snapshotDate": "2026-12-03",
-   "pid": "4279888",
-   "name": "Ja Morant",
-   "team": "POR",
-   "key": "totalRebounds",
-   "stat": "Rebounds",
-   "dir": "Over",
-   "line": 2.5,
-   "l5": [
-    3,
-    5
-   ],
-   "l10": [
-    4,
-    6
-   ],
-   "l20": [
-    4,
-    6
-   ],
-   "gameDate": "2026-12-03",
-   "opp": "UTAH",
-   "pModel": 0.609
-  },
-  {
-   "league": "NBA",
-   "snapshotDate": "2026-12-03",
    "pid": "2995706",
    "name": "Mario Hezonja",
    "team": "CLE",
@@ -2923,136 +2793,6 @@
    "gameDate": "2026-12-06",
    "opp": "MIN",
    "pModel": 0.539
-  },
-  {
-   "league": "NHL",
-   "snapshotDate": "2026-12-03",
-   "pid": "3114802",
-   "name": "Adrian Kempe",
-   "team": "LA",
-   "key": "goals",
-   "stat": "Goals",
-   "dir": "Under",
-   "line": 0.5,
-   "l5": [
-    4,
-    5
-   ],
-   "l10": [
-    9,
-    10
-   ],
-   "l20": [
-    17,
-    20
-   ],
-   "gameDate": "2026-12-03",
-   "opp": "MIN",
-   "pModel": 0.681
-  },
-  {
-   "league": "NHL",
-   "snapshotDate": "2026-12-03",
-   "pid": "4565223",
-   "name": "Kaapo Kakko",
-   "team": "SEA",
-   "key": "assists",
-   "stat": "Assists",
-   "dir": "Under",
-   "line": 0.5,
-   "l5": [
-    5,
-    5
-   ],
-   "l10": [
-    9,
-    10
-   ],
-   "l20": [
-    14,
-    20
-   ],
-   "gameDate": "2026-12-03",
-   "opp": "DAL",
-   "pModel": 0.641
-  },
-  {
-   "league": "NHL",
-   "snapshotDate": "2026-12-03",
-   "pid": "5302535",
-   "name": "Maxim Shabanov",
-   "team": "MIN",
-   "key": "goals",
-   "stat": "Goals",
-   "dir": "Under",
-   "line": 0.5,
-   "l5": [
-    5,
-    5
-   ],
-   "l10": [
-    9,
-    10
-   ],
-   "l20": [
-    14,
-    20
-   ],
-   "gameDate": "2026-12-03",
-   "opp": "LA",
-   "pModel": 0.647
-  },
-  {
-   "league": "NHL",
-   "snapshotDate": "2026-12-03",
-   "pid": "3025540",
-   "name": "Casey DeSmith",
-   "team": "DAL",
-   "key": "saves",
-   "stat": "Saves",
-   "dir": "Over",
-   "line": 20.5,
-   "l5": [
-    3,
-    5
-   ],
-   "l10": [
-    5,
-    7
-   ],
-   "l20": [
-    5,
-    7
-   ],
-   "gameDate": "2026-12-03",
-   "opp": "SEA",
-   "pModel": 0.538
-  },
-  {
-   "league": "NHL",
-   "snapshotDate": "2026-12-03",
-   "pid": "3151096",
-   "name": "Victor Olofsson",
-   "team": "VGK",
-   "key": "points",
-   "stat": "Points",
-   "dir": "Over",
-   "line": 0.5,
-   "l5": [
-    3,
-    5
-   ],
-   "l10": [
-    7,
-    10
-   ],
-   "l20": [
-    12,
-    16
-   ],
-   "gameDate": "2026-12-03",
-   "opp": "UTA",
-   "pModel": 0.638
   },
   {
    "league": "NBA",
@@ -17437,6 +17177,34 @@
     "pModel": 0.691,
     "value": null,
     "result": "DNP"
+   },
+   {
+    "league": "NHL",
+    "snapshotDate": "2026-11-28",
+    "pid": "3025540",
+    "name": "Casey DeSmith",
+    "team": "DAL",
+    "key": "saves",
+    "stat": "Saves",
+    "dir": "Over",
+    "line": 20.5,
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     5,
+     7
+    ],
+    "l20": [
+     5,
+     7
+    ],
+    "gameDate": "2026-11-28",
+    "opp": "UTA",
+    "pModel": 0.413,
+    "value": null,
+    "result": "DNP"
    }
   ],
   "2026-11-29": [
@@ -21867,6 +21635,34 @@
     "pModel": 0.67,
     "value": 3,
     "result": "HIT"
+   },
+   {
+    "league": "NHL",
+    "snapshotDate": "2026-12-01",
+    "pid": "3025540",
+    "name": "Casey DeSmith",
+    "team": "DAL",
+    "key": "saves",
+    "stat": "Saves",
+    "dir": "Over",
+    "line": 20.5,
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     5,
+     7
+    ],
+    "l20": [
+     5,
+     7
+    ],
+    "gameDate": "2026-12-01",
+    "opp": "SEA",
+    "pModel": 0.532,
+    "value": null,
+    "result": "DNP"
    }
   ],
   "2026-12-02": [
@@ -24222,6 +24018,230 @@
     "opp": "FLA",
     "pModel": 0.647,
     "value": 0,
+    "result": "HIT"
+   },
+   {
+    "league": "NBA",
+    "snapshotDate": "2026-12-03",
+    "pid": "5041955",
+    "name": "Darryn Peterson",
+    "team": "UTAH",
+    "key": "totalRebounds",
+    "stat": "Rebounds",
+    "dir": "Under",
+    "line": 5.5,
+    "l5": [
+     4,
+     5
+    ],
+    "l10": [
+     7,
+     10
+    ],
+    "l20": [
+     15,
+     20
+    ],
+    "gameDate": "2026-12-03",
+    "opp": "POR",
+    "pModel": 0.697,
+    "value": 2,
+    "result": "HIT"
+   },
+   {
+    "league": "NBA",
+    "snapshotDate": "2026-12-03",
+    "pid": "5105565",
+    "name": "Donovan Clingan",
+    "team": "POR",
+    "key": "steals",
+    "stat": "Steals",
+    "dir": "Over",
+    "line": 0.5,
+    "l5": [
+     2,
+     5
+    ],
+    "l10": [
+     7,
+     10
+    ],
+    "l20": [
+     11,
+     20
+    ],
+    "gameDate": "2026-12-03",
+    "opp": "UTAH",
+    "pModel": 0.593,
+    "value": 0,
+    "result": "MISS"
+   },
+   {
+    "league": "NBA",
+    "snapshotDate": "2026-12-03",
+    "pid": "4279888",
+    "name": "Ja Morant",
+    "team": "POR",
+    "key": "totalRebounds",
+    "stat": "Rebounds",
+    "dir": "Over",
+    "line": 2.5,
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     4,
+     6
+    ],
+    "l20": [
+     4,
+     6
+    ],
+    "gameDate": "2026-12-03",
+    "opp": "UTAH",
+    "pModel": 0.609,
+    "value": 1,
+    "result": "MISS"
+   },
+   {
+    "league": "NHL",
+    "snapshotDate": "2026-12-03",
+    "pid": "3114802",
+    "name": "Adrian Kempe",
+    "team": "LA",
+    "key": "goals",
+    "stat": "Goals",
+    "dir": "Under",
+    "line": 0.5,
+    "l5": [
+     4,
+     5
+    ],
+    "l10": [
+     9,
+     10
+    ],
+    "l20": [
+     17,
+     20
+    ],
+    "gameDate": "2026-12-03",
+    "opp": "MIN",
+    "pModel": 0.681,
+    "value": 0,
+    "result": "HIT"
+   },
+   {
+    "league": "NHL",
+    "snapshotDate": "2026-12-03",
+    "pid": "3025540",
+    "name": "Casey DeSmith",
+    "team": "DAL",
+    "key": "saves",
+    "stat": "Saves",
+    "dir": "Over",
+    "line": 20.5,
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     5,
+     7
+    ],
+    "l20": [
+     5,
+     7
+    ],
+    "gameDate": "2026-12-03",
+    "opp": "SEA",
+    "pModel": 0.538,
+    "value": 6,
+    "result": "MISS"
+   },
+   {
+    "league": "NHL",
+    "snapshotDate": "2026-12-03",
+    "pid": "4565223",
+    "name": "Kaapo Kakko",
+    "team": "SEA",
+    "key": "assists",
+    "stat": "Assists",
+    "dir": "Under",
+    "line": 0.5,
+    "l5": [
+     5,
+     5
+    ],
+    "l10": [
+     9,
+     10
+    ],
+    "l20": [
+     14,
+     20
+    ],
+    "gameDate": "2026-12-03",
+    "opp": "DAL",
+    "pModel": 0.641,
+    "value": 1,
+    "result": "MISS"
+   },
+   {
+    "league": "NHL",
+    "snapshotDate": "2026-12-03",
+    "pid": "5302535",
+    "name": "Maxim Shabanov",
+    "team": "MIN",
+    "key": "goals",
+    "stat": "Goals",
+    "dir": "Under",
+    "line": 0.5,
+    "l5": [
+     5,
+     5
+    ],
+    "l10": [
+     9,
+     10
+    ],
+    "l20": [
+     14,
+     20
+    ],
+    "gameDate": "2026-12-03",
+    "opp": "LA",
+    "pModel": 0.647,
+    "value": 1,
+    "result": "MISS"
+   },
+   {
+    "league": "NHL",
+    "snapshotDate": "2026-12-03",
+    "pid": "3151096",
+    "name": "Victor Olofsson",
+    "team": "VGK",
+    "key": "points",
+    "stat": "Points",
+    "dir": "Over",
+    "line": 0.5,
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     7,
+     10
+    ],
+    "l20": [
+     12,
+     16
+    ],
+    "gameDate": "2026-12-03",
+    "opp": "UTA",
+    "pModel": 0.638,
+    "value": 1,
     "result": "HIT"
    }
   ]
