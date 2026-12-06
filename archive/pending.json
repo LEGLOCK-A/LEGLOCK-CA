@@ -3839,110 +3839,6 @@
   {
    "league": "NHL",
    "snapshotDate": "2026-12-05",
-   "pid": "3114802",
-   "name": "Adrian Kempe",
-   "team": "LA",
-   "key": "goals",
-   "stat": "Goals",
-   "dir": "Under",
-   "line": 0.5,
-   "l5": [
-    4,
-    5
-   ],
-   "l10": [
-    9,
-    10
-   ],
-   "l20": [
-    17,
-    20
-   ],
-   "gameDate": "2026-12-05",
-   "opp": "UTA",
-   "pModel": 0.683
-  },
-  {
-   "league": "NHL",
-   "snapshotDate": "2026-12-05",
-   "pid": "5080159",
-   "name": "Jonathan Lekkerimaki",
-   "team": "VAN",
-   "key": "goals",
-   "stat": "Goals",
-   "dir": "Under",
-   "line": 0.5,
-   "l5": [
-    4,
-    5
-   ],
-   "l10": [
-    9,
-    10
-   ],
-   "l20": [
-    16,
-    20
-   ],
-   "gameDate": "2026-12-05",
-   "opp": "DAL",
-   "pModel": 0.66
-  },
-  {
-   "league": "NHL",
-   "snapshotDate": "2026-12-05",
-   "pid": "3904183",
-   "name": "Roope Hintz",
-   "team": "DAL",
-   "key": "goals",
-   "stat": "Goals",
-   "dir": "Under",
-   "line": 0.5,
-   "l5": [
-    4,
-    5
-   ],
-   "l10": [
-    9,
-    10
-   ],
-   "l20": [
-    15,
-    20
-   ],
-   "gameDate": "2026-12-05",
-   "opp": "VAN",
-   "pModel": 0.646
-  },
-  {
-   "league": "NHL",
-   "snapshotDate": "2026-12-05",
-   "pid": "3899979",
-   "name": "Brock Boeser",
-   "team": "VAN",
-   "key": "goals",
-   "stat": "Goals",
-   "dir": "Under",
-   "line": 0.5,
-   "l5": [
-    5,
-    5
-   ],
-   "l10": [
-    9,
-    10
-   ],
-   "l20": [
-    14,
-    20
-   ],
-   "gameDate": "2026-12-05",
-   "opp": "DAL",
-   "pModel": 0.697
-  },
-  {
-   "league": "NHL",
-   "snapshotDate": "2026-12-05",
    "pid": "4270247",
    "name": "Michael Eyssimont",
    "team": "BOS",
@@ -28023,6 +27919,118 @@
     "pModel": 0.665,
     "value": 0,
     "result": "HIT"
+   },
+   {
+    "league": "NHL",
+    "snapshotDate": "2026-12-05",
+    "pid": "3114802",
+    "name": "Adrian Kempe",
+    "team": "LA",
+    "key": "goals",
+    "stat": "Goals",
+    "dir": "Under",
+    "line": 0.5,
+    "l5": [
+     4,
+     5
+    ],
+    "l10": [
+     9,
+     10
+    ],
+    "l20": [
+     17,
+     20
+    ],
+    "gameDate": "2026-12-05",
+    "opp": "UTA",
+    "pModel": 0.683,
+    "value": 1,
+    "result": "MISS"
+   },
+   {
+    "league": "NHL",
+    "snapshotDate": "2026-12-05",
+    "pid": "3899979",
+    "name": "Brock Boeser",
+    "team": "VAN",
+    "key": "goals",
+    "stat": "Goals",
+    "dir": "Under",
+    "line": 0.5,
+    "l5": [
+     5,
+     5
+    ],
+    "l10": [
+     9,
+     10
+    ],
+    "l20": [
+     14,
+     20
+    ],
+    "gameDate": "2026-12-05",
+    "opp": "DAL",
+    "pModel": 0.697,
+    "value": 0,
+    "result": "HIT"
+   },
+   {
+    "league": "NHL",
+    "snapshotDate": "2026-12-05",
+    "pid": "5080159",
+    "name": "Jonathan Lekkerimaki",
+    "team": "VAN",
+    "key": "goals",
+    "stat": "Goals",
+    "dir": "Under",
+    "line": 0.5,
+    "l5": [
+     4,
+     5
+    ],
+    "l10": [
+     9,
+     10
+    ],
+    "l20": [
+     16,
+     20
+    ],
+    "gameDate": "2026-12-05",
+    "opp": "DAL",
+    "pModel": 0.66,
+    "value": 1,
+    "result": "MISS"
+   },
+   {
+    "league": "NHL",
+    "snapshotDate": "2026-12-05",
+    "pid": "3904183",
+    "name": "Roope Hintz",
+    "team": "DAL",
+    "key": "goals",
+    "stat": "Goals",
+    "dir": "Under",
+    "line": 0.5,
+    "l5": [
+     4,
+     5
+    ],
+    "l10": [
+     9,
+     10
+    ],
+    "l20": [
+     15,
+     20
+    ],
+    "gameDate": "2026-12-05",
+    "opp": "VAN",
+    "pModel": 0.646,
+    "value": 1,
+    "result": "MISS"
    }
   ]
  }
