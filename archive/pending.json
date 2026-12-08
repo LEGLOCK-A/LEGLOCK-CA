@@ -588,32 +588,6 @@
    "pModel": 0.478
   },
   {
-   "league": "NBA",
-   "snapshotDate": "2026-12-01",
-   "pid": "5106060",
-   "name": "Jarace Walker",
-   "team": "IND",
-   "key": "steals",
-   "stat": "Steals",
-   "dir": "Under",
-   "line": 0.5,
-   "l5": [
-    5,
-    5
-   ],
-   "l10": [
-    9,
-    10
-   ],
-   "l20": [
-    13,
-    19
-   ],
-   "gameDate": "2026-12-01",
-   "opp": "CLE",
-   "pModel": 0.424
-  },
-  {
    "league": "NFL",
    "snapshotDate": "2026-12-01",
    "pid": "4361579",
@@ -768,58 +742,6 @@
    "gameDate": "2026-12-01",
    "opp": "COL",
    "pModel": 0.449
-  },
-  {
-   "league": "NBA",
-   "snapshotDate": "2026-12-02",
-   "pid": "5106060",
-   "name": "Jarace Walker",
-   "team": "IND",
-   "key": "steals",
-   "stat": "Steals",
-   "dir": "Under",
-   "line": 0.5,
-   "l5": [
-    5,
-    5
-   ],
-   "l10": [
-    9,
-    10
-   ],
-   "l20": [
-    13,
-    19
-   ],
-   "gameDate": "2026-12-02",
-   "opp": "ATL",
-   "pModel": 0.425
-  },
-  {
-   "league": "NBA",
-   "snapshotDate": "2026-12-02",
-   "pid": "4395724",
-   "name": "Immanuel Quickley",
-   "team": "TOR",
-   "key": "threePointersMade",
-   "stat": "3PM",
-   "dir": "Over",
-   "line": 2.5,
-   "l5": [
-    4,
-    5
-   ],
-   "l10": [
-    7,
-    10
-   ],
-   "l20": [
-    12,
-    18
-   ],
-   "gameDate": "2026-12-02",
-   "opp": "SA",
-   "pModel": 0.52
   },
   {
    "league": "NFL",
@@ -19982,6 +19904,34 @@
     "pModel": 0.607,
     "value": null,
     "result": "DNP"
+   },
+   {
+    "league": "NBA",
+    "snapshotDate": "2026-12-01",
+    "pid": "5106060",
+    "name": "Jarace Walker",
+    "team": "IND",
+    "key": "steals",
+    "stat": "Steals",
+    "dir": "Under",
+    "line": 0.5,
+    "l5": [
+     5,
+     5
+    ],
+    "l10": [
+     9,
+     10
+    ],
+    "l20": [
+     13,
+     19
+    ],
+    "gameDate": "2026-12-01",
+    "opp": "CLE",
+    "pModel": 0.424,
+    "value": null,
+    "result": "DNP"
    }
   ],
   "2026-12-02": [
@@ -21270,6 +21220,62 @@
     "gameDate": "2026-12-02",
     "opp": "STL",
     "pModel": 0.423,
+    "value": null,
+    "result": "DNP"
+   },
+   {
+    "league": "NBA",
+    "snapshotDate": "2026-12-02",
+    "pid": "4395724",
+    "name": "Immanuel Quickley",
+    "team": "TOR",
+    "key": "threePointersMade",
+    "stat": "3PM",
+    "dir": "Over",
+    "line": 2.5,
+    "l5": [
+     4,
+     5
+    ],
+    "l10": [
+     7,
+     10
+    ],
+    "l20": [
+     12,
+     18
+    ],
+    "gameDate": "2026-12-02",
+    "opp": "SA",
+    "pModel": 0.52,
+    "value": null,
+    "result": "DNP"
+   },
+   {
+    "league": "NBA",
+    "snapshotDate": "2026-12-02",
+    "pid": "5106060",
+    "name": "Jarace Walker",
+    "team": "IND",
+    "key": "steals",
+    "stat": "Steals",
+    "dir": "Under",
+    "line": 0.5,
+    "l5": [
+     5,
+     5
+    ],
+    "l10": [
+     9,
+     10
+    ],
+    "l20": [
+     13,
+     19
+    ],
+    "gameDate": "2026-12-02",
+    "opp": "ATL",
+    "pModel": 0.425,
     "value": null,
     "result": "DNP"
    }
