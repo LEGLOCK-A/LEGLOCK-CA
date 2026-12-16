@@ -297,7 +297,7 @@ function renderBoard(){
  var lg=state.league,B=buildLeague(lg),el=$("#board"),more=$("#showMore");
  $$(".bnav button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.view===state.view?"true":"false");});
  $$("#dirFilter button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.dir===state.dir?"true":"false");});
- updateH2HBtn();renderStatChips();renderGameChips();renderCLV();
+ updateH2HBtn();renderStatChips();renderGameChips();
  var html="",total=0;
  if(state.view==="shuffle"){renderShuffle(el);more.hidden=true;return;}
  if(state.view==="live"){renderLive(el);more.hidden=true;return;}
@@ -637,7 +637,7 @@ function fetchGames(lg){
 }
 function schedulePoll(){startGamesPoller();}
 
-/* ---------- betting math + CLV (local only) ---------- */
+/* ---------- betting math ---------- */
 var oddsInput="";
 function parseOdds(s){
  s=String(s||"").trim();if(!s)return null;
@@ -659,8 +659,7 @@ function oddsToolHtml(modelPct,label,saveCtx){
   '<input class="boddsin" type="text" inputmode="decimal" placeholder="1.91" value="'+
   esc(oddsInput)+'" data-model="'+modelPct+'"></label>'+
   '<div class="boddsout"></div>'+
-  (saveCtx?'<button type="button" class="bchip" data-savepick="'+esc(saveCtx)+
-   '">Save pick for CLV</button>':"")+
+
   '<div class="bsub">Math only, not advice. Model % is an estimate, not a guarantee. '+
   'Statistics/research only — not gambling advice.</div></div>';
 }
@@ -684,46 +683,8 @@ function bindOddsTools(root){
    oddsInput=e.target.value;
    $$(".boddsin").forEach(function(i){if(i!==e.target)i.value=oddsInput;});
    $$(".bodds").forEach(renderOddsOut);});
-  var sv=box.querySelector("[data-savepick]");
-  if(sv)sv.addEventListener("click",function(){
-   var odds=parseOdds(oddsInput);
-   if(!odds){sv.textContent="Enter odds first";return;}
-   var picks=loadPicks();
-   picks.unshift({label:sv.dataset.savepick,odds:odds,
-    date:new Date().toLocaleDateString("en-CA"),closing:null});
-   savePicks(picks);sv.textContent="Saved ✓";renderCLV();});
  });
 }
-function loadPicks(){try{return JSON.parse(localStorage.getItem("ll_picks")||"[]");}catch(e){return [];}}
-function savePicks(p){try{localStorage.setItem("ll_picks",JSON.stringify(p));}catch(e){}}
-function renderCLV(){
- var el=$("#clvBox");if(!el)return;
- var picks=loadPicks();
- if(!picks.length){el.innerHTML='<span class="bstatlab">My picks / CLV</span>'+
-  '<span class="bsub">Save a pick from a player popup, then enter its closing odds here.</span>';return;}
- var clvs=picks.filter(function(p){return p.closing;})
-  .map(function(p){return p.odds/p.closing-1;});
- var avg=clvs.length?clvs.reduce(function(a,b){return a+b;},0)/clvs.length:null;
- el.innerHTML='<span class="bstatlab">My picks / CLV</span>'+
-  '<span class="bsub">'+picks.length+" pick(s)"+(avg!=null?
-   " · avg CLV "+(avg>=0?"+":"")+(avg*100).toFixed(1)+"% over "+clvs.length:"")+"</span>"+
-  picks.map(function(p,i){
-   var clv=p.closing?(p.odds/p.closing-1):null;
-   return '<div class="bclvrow"><span class="bclvlab">'+esc(p.date)+" · "+esc(p.label)+
-    " @ "+p.odds.toFixed(2)+'</span>'+
-    '<input class="bclvin" type="text" inputmode="decimal" placeholder="closing" data-clv="'+i+
-    '" value="'+(p.closing?p.closing.toFixed(2):"")+'" aria-label="Closing odds">'+
-    '<span class="bclvval">'+(clv==null?"":(clv>=0?"+":"")+(clv*100).toFixed(1)+"% CLV")+'</span>'+
-    '<button type="button" class="bchip" data-delpick="'+i+'" aria-label="Delete pick">✕</button></div>';
-  }).join("");
- $$("[data-clv]",el).forEach(function(inp){inp.addEventListener("change",function(){
-  var picks2=loadPicks(),o=parseOdds(inp.value);
-  picks2[parseInt(inp.dataset.clv,10)].closing=o;savePicks(picks2);renderCLV();});});
- $$("[data-delpick]",el).forEach(function(b){b.addEventListener("click",function(){
-  var picks2=loadPicks();picks2.splice(parseInt(b.dataset.delpick,10),1);
-  savePicks(picks2);renderCLV();});});
-}
-
 /* ---------- Monte Carlo (popup) + Elo team ratings ---------- */
 function monteCarloHtml(p,opt,model){
  var vals=opt.vals;if(vals.length<5)return "";
