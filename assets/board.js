@@ -20,9 +20,9 @@ rushingYards:20,rushingTouchdowns:.4,receivingYards:20,receivingTouchdowns:.4,re
 var ESPN={NBA:"basketball/nba",NHL:"hockey/nhl",NFL:"football/nfl"};
 
 var state={league:"NBA",view:"props",dir:"Over",search:"",shown:50,
- shuffle:{legs:3,risk:"Balanced",lean:"Any",scope:"current",picks:[]}};
+ shuffle:{legs:3,risk:"Balanced",lean:"Any",scope:"current",picks:[],gameIds:{}}};
 var L={}; /* per-league built data */
-var gamesByLeague={}, pollTimer=null, popup=null, ptwGame=null;
+var gamesByLeague={}, pollTimer=null, popup=null, ptwGame=null, pickerOpen=false;
 
 function cap(lg){return lg==="NFL"?30:82;}
 function halfLife(lg){return lg==="NFL"?8:20;}
@@ -197,8 +197,11 @@ function shufflePool(){
  var floors={Safe:65,Balanced:55,Longshot:40},floor=floors[state.shuffle.risk];
  var leagues=state.shuffle.scope==="all"?["NBA","NFL","NHL"]:[state.league];
  var pool=[];
+ var sel=Object.keys(state.shuffle.gameIds).map(function(id){return state.shuffle.gameIds[id];});
  leagues.forEach(function(lg){buildLeague(lg).props.forEach(function(p){
-  if(p.model>=floor&&(state.shuffle.lean==="Any"||p.dir===state.shuffle.lean))pool.push(p);});});
+  if(p.model<floor||(state.shuffle.lean!=="Any"&&p.dir!==state.shuffle.lean))return;
+  if(sel.length&&!sel.some(function(g){return g.league===lg&&(g.away===p.team||g.home===p.team);}))return;
+  pool.push(p);});});
  return pool;
 }
 function pickLeg(pool,chosen){
@@ -226,8 +229,12 @@ function renderShuffle(el){
   "<div><label>Risk</label>"+chips("risk",["Safe","Balanced","Longshot"],s.risk)+"</div>"+
   "<div><label>Lean</label>"+chips("lean",["Any","Over","Under"],s.lean)+"</div>"+
   "<div><label>Leagues</label>"+chips("scope",["current","all"],s.scope)+"</div>"+
+  '<div><label>Games</label><button type="button" class="bchip" id="addGamesBtn" aria-haspopup="dialog">Add games'+
+  (Object.keys(s.gameIds).length?" · "+Object.keys(s.gameIds).length:"")+"</button></div>"+
   '<div><label>&nbsp;</label><button type="button" class="bdeal" id="dealBtn">'+
-  (s.picks.length?"Shuffle again":"Deal")+"</button></div></div>";
+  (s.picks.length?"Shuffle again":"Deal")+"</button></div>"+
+  '<div style="flex-basis:100%" class="bsub" id="poolReadout">Pool: '+shufflePool().length+" props"+
+  (Object.keys(s.gameIds).length?" from "+Object.keys(s.gameIds).length+" selected game(s)":" (all games)")+"</div></div>";
  if(s.legs===9)html+='<p class="bsub" style="margin:0 0 8px">9-leg Jordan — good luck.</p>';
  if(s.picks.length){
   html+='<div class="bgrid">'+s.picks.map(function(p,i){
@@ -241,6 +248,7 @@ function renderShuffle(el){
  }else html+='<div class="bempty">Pick your legs and hit Deal.</div>';
  el.innerHTML=html;
  var db=$("#dealBtn");if(db)db.addEventListener("click",deal);
+ var ag=$("#addGamesBtn");if(ag)ag.addEventListener("click",openGamePicker);
  $$("[data-shuffle] .bchip",el).forEach(function(b){b.addEventListener("click",function(){
   var k=b.parentNode.dataset.shuffle,v=b.dataset.val;
   s[k]=k==="legs"?parseInt(v,10):v;renderBoard();});});
@@ -257,6 +265,77 @@ function renderShuffle(el){
   if(navigator.clipboard&&navigator.clipboard.writeText)
    navigator.clipboard.writeText(text).then(done,function(){$("#copyMsg").textContent=text;});
   else $("#copyMsg").textContent=text;});
+}
+
+
+/* ---------- Shuffle: Add games picker (upcoming games only) ---------- */
+function dayKey(d){return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();}
+function pickerGames(){
+ var leagues=state.shuffle.scope==="all"?["NBA","NFL","NHL"]:[state.league];
+ var now=new Date(),today=dayKey(now),
+  tomorrow=dayKey(new Date(now.getFullYear(),now.getMonth(),now.getDate()+1));
+ var out=[];
+ leagues.forEach(function(lg){
+  (gamesByLeague[lg]||[]).forEach(function(g){
+   if(g.state!=="pre")return; /* upcoming only: no in-play, no finished */
+   var d=new Date(g.date);if(isNaN(d))return;
+   var dk=dayKey(d),isToday=dk===today,isTomorrow=dk===tomorrow;
+   var inSlate=lg==="NFL"?(d-now<5*24*3600*1000&&d>new Date(now.getFullYear(),now.getMonth(),now.getDate()))
+                        :(isToday||isTomorrow);
+   if(!inSlate)return;
+   out.push({id:String(g.id),league:lg,away:g.away.abbr,home:g.home.abbr,date:g.date,
+    day:isToday?"Today":isTomorrow?"Tomorrow":
+     d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})});
+  });});
+ out.sort(function(a,b){return new Date(a.date)-new Date(b.date);});
+ return out;
+}
+function openGamePicker(){
+ pickerOpen=true;
+ var leagues=state.shuffle.scope==="all"?["NBA","NFL","NHL"]:[state.league];
+ leagues.forEach(function(lg){fetchGames(lg).then(function(){if(pickerOpen)renderGamePicker();});});
+ renderGamePicker();
+}
+function renderGamePicker(){
+ var games=pickerGames(),sel=state.shuffle.gameIds;
+ var days=[];games.forEach(function(g){if(days.indexOf(g.day)<0)days.push(g.day);});
+ function dayToggle(day){
+  var ids=games.filter(function(g){return g.day===day;});
+  var allOn=ids.length&&ids.every(function(g){return sel[g.id];});
+  return '<button type="button" class="bchip" data-daytoggle="'+day+'" aria-pressed="'+!!allOn+'">'+
+   day+"'s games</button>";}
+ var html='<div class="bsheethead"><div><h2>Add games</h2><div class="bsub">'+
+  'Upcoming games only — the shuffle pool uses players from the games you pick. '+
+  'No games picked = all games.</div></div>'+
+  '<button type="button" class="bclose" data-close aria-label="Close">✕</button></div>'+
+  '<div class="bchips">'+(days.indexOf("Today")>=0?dayToggle("Today"):"")+
+  (days.indexOf("Tomorrow")>=0?dayToggle("Tomorrow"):"")+
+  '<button type="button" class="bchip" id="clearGames">Clear</button></div>'+
+  '<div class="bsub" id="pickerPool">Pool: '+shufflePool().length+" props"+
+  (Object.keys(sel).length?" from "+Object.keys(sel).length+" selected game(s)":" (all games)")+"</div>";
+ if(!games.length)html+='<div class="bempty">No upcoming games listed right now.</div>';
+ days.forEach(function(day){
+  html+='<div class="bsec">'+esc(day)+'</div><div class="bchips">'+
+   games.filter(function(g){return g.day===day;}).map(function(g){
+    var t=new Date(g.date).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+    return '<button type="button" class="bchip" data-pickgame="'+esc(g.id)+
+     '" aria-pressed="'+!!sel[g.id]+'">'+
+     (state.shuffle.scope==="all"?esc(g.league)+" · ":"")+
+     esc(g.away)+" @ "+esc(g.home)+" · "+esc(t)+"</button>";}).join("")+"</div>";});
+ html+='<button type="button" class="bdeal" id="pickerDone" style="margin-top:12px">Done</button>';
+ openModal(html);
+ $$("[data-pickgame]").forEach(function(b){b.addEventListener("click",function(){
+  var g=games.filter(function(x){return x.id===b.dataset.pickgame;})[0];
+  if(sel[g.id])delete sel[g.id];else sel[g.id]=g;
+  renderGamePicker();});});
+ $$("[data-daytoggle]").forEach(function(b){b.addEventListener("click",function(){
+  var ids=games.filter(function(g){return g.day===b.dataset.daytoggle;});
+  var allOn=ids.every(function(g){return sel[g.id];});
+  ids.forEach(function(g){if(allOn)delete sel[g.id];else sel[g.id]=g;});
+  renderGamePicker();});});
+ $("#clearGames").addEventListener("click",function(){
+  state.shuffle.gameIds={};renderGamePicker();});
+ $("#pickerDone").addEventListener("click",function(){closeModal();renderBoard();});
 }
 
 /* ---------- games slider (ESPN live, data-file fallback) ---------- */
@@ -295,6 +374,14 @@ function fetchGames(lg){
     detail:st.shortDetail||st.detail||"",clock:(ev.status||{}).displayClock,
     period:(ev.status||{}).period,home:team("home"),away:team("away")};});
   if(gs.length)gamesByLeague[lg]=gs;
+  /* a selected game that has tipped off drops out of the shuffle filter */
+  var pruned=false;
+  Object.keys(state.shuffle.gameIds).forEach(function(id){
+   var g=state.shuffle.gameIds[id];if(g.league!==lg)return;
+   var live=gs.filter(function(x){return String(x.id)===id;})[0];
+   if(live&&live.state!=="pre"){delete state.shuffle.gameIds[id];pruned=true;}});
+  if(pruned&&state.view==="shuffle"&&!pickerOpen)renderBoard();
+  if(pruned&&pickerOpen)renderGamePicker();
  }).catch(function(){/* keep fallback */})
  .then(function(){if(state.league===lg)renderGames();schedulePoll();});
 }
@@ -302,14 +389,19 @@ function schedulePoll(){
  if(pollTimer)clearTimeout(pollTimer);
  var anyLive=Object.keys(gamesByLeague).some(function(lg){
   return (gamesByLeague[lg]||[]).some(function(g){return g.state==="in";});});
- if(anyLive)pollTimer=setTimeout(function(){fetchGames(state.league);},45000);
+ var selLeagues={};Object.keys(state.shuffle.gameIds).forEach(function(id){
+  selLeagues[state.shuffle.gameIds[id].league]=true;});
+ if(anyLive||Object.keys(selLeagues).length)pollTimer=setTimeout(function(){
+  var todo={};todo[state.league]=true;
+  Object.keys(selLeagues).forEach(function(lg){todo[lg]=true;});
+  Object.keys(todo).forEach(fetchGames);},45000);
 }
 
 /* ---------- popups ---------- */
 function openModal(html){$("#modalBody").innerHTML=html;$("#modal").classList.add("open");
  document.body.classList.add("modal-open");$(".bsheet").scrollTop=0;}
 function closeModal(){$("#modal").classList.remove("open");document.body.classList.remove("modal-open");
- popup=null;ptwGame=null;}
+ popup=null;ptwGame=null;if(pickerOpen){pickerOpen=false;if(state.view==="shuffle")renderBoard();}}
 function dirSwitchHtml(id){return '<div class="bdir" id="'+id+'">'+
  ["All","Over","Under"].map(function(d){return '<button type="button" data-dir="'+d+
  '" aria-pressed="'+(state.dir===d)+'">'+(d==="All"?"All":d.toUpperCase()+"S")+"</button>";}).join("")+"</div>";}
