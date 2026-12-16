@@ -1183,7 +1183,7 @@ function renderLive(el){
   var open=groups.filter(function(r){return !r.done;}),done=groups.filter(function(r){return r.done;});
   html+='<div class="bsec">Closest to cashing</div><div class="bmeters">'+
    open.slice(0,30).map(function(r,i){
-    return playerMeterCard(r.props,r.g,{showMatchup:true,defaultOpen:i<3});}).join("")+"</div>";
+    return playerMeterCard(r.props,r.g,{showMatchup:true});}).join("")+"</div>";
   if(done.length)html+='<details class="bmethod"><summary>Cashed / busted ('+done.length+
    ')</summary><div class="bmeters">'+done.map(function(r){
     return playerMeterCard(r.props,r.g,{showMatchup:true});}).join("")+"</div></details>";
@@ -1204,8 +1204,7 @@ function renderLive(el){
     esc(g.away.abbr)+" "+esc(g.away.score)+" @ "+esc(g.home.abbr)+" "+esc(g.home.score)+
     '</b><span class="bsub">'+gameStatus(g)+"</span></div>"+
     (list.length?'<div class="bmeters">'+list.slice(0,capN).map(function(props){
-      return playerMeterCard(props,g,
-       {defaultOpen:!!topKeys[state.league+"|"+g.id+"|"+props[0].pid]});}).join("")+"</div>"+
+return playerMeterCard(props,g,{});}).join("")+"</div>"+
      (list.length>capN?'<button type="button" class="bmore" data-livemore="'+esc(g.id)+
       '">Show more ('+(list.length-capN)+' more)</button>':""):
      '<div class="bempty">No props for this game under the current filters.</div>');
@@ -1292,8 +1291,9 @@ document.addEventListener("DOMContentLoaded",function(){
  var hb=$("#h2hBtn");if(hb)hb.addEventListener("click",openH2HPicker);
  document.addEventListener("click",function(e){
   var lh=e.target.closest?e.target.closest("[data-livehead]"):null;
-  if(lh){var k=lh.dataset.livehead;
-   liveOpen[k]=lh.getAttribute("aria-expanded")!=="true";renderBoard();return;}
+  if(lh){var k=lh.dataset.livehead,wasOpen=lh.getAttribute("aria-expanded")==="true";
+   liveOpen={};if(!wasOpen)liveOpen[k]=true; /* accordion: one open at a time */
+   renderBoard();return;}
   var pc=e.target.closest?e.target.closest("[data-prop]"):null;
   if(pc){var parts=pc.dataset.prop.split("|");openPlayer(parts[0],parts[1],parts[2]);return;}
   var tc=e.target.closest?e.target.closest("[data-team]"):null;
