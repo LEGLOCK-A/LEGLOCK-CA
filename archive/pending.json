@@ -490,58 +490,6 @@
    "pModel": 0.586
   },
   {
-   "league": "NHL",
-   "snapshotDate": "2026-12-02",
-   "pid": "3941973",
-   "name": "Anthony Cirelli",
-   "team": "TB",
-   "key": "goals",
-   "stat": "Goals",
-   "dir": "Under",
-   "line": 0.5,
-   "l5": [
-    4,
-    5
-   ],
-   "l10": [
-    8,
-    10
-   ],
-   "l20": [
-    15,
-    20
-   ],
-   "gameDate": "2026-12-02",
-   "opp": "MTL",
-   "pModel": 0.682
-  },
-  {
-   "league": "NHL",
-   "snapshotDate": "2026-12-02",
-   "pid": "3941973",
-   "name": "Anthony Cirelli",
-   "team": "TB",
-   "key": "assists",
-   "stat": "Assists",
-   "dir": "Under",
-   "line": 0.5,
-   "l5": [
-    5,
-    5
-   ],
-   "l10": [
-    7,
-    10
-   ],
-   "l20": [
-    14,
-    20
-   ],
-   "gameDate": "2026-12-02",
-   "opp": "MTL",
-   "pModel": 0.583
-  },
-  {
    "league": "NFL",
    "snapshotDate": "2026-12-03",
    "pid": "4362921",
@@ -21366,6 +21314,62 @@
     "gameDate": "2026-12-02",
     "opp": "ATL",
     "pModel": 0.425,
+    "value": null,
+    "result": "DNP"
+   },
+   {
+    "league": "NHL",
+    "snapshotDate": "2026-12-02",
+    "pid": "3941973",
+    "name": "Anthony Cirelli",
+    "team": "TB",
+    "key": "goals",
+    "stat": "Goals",
+    "dir": "Under",
+    "line": 0.5,
+    "l5": [
+     4,
+     5
+    ],
+    "l10": [
+     8,
+     10
+    ],
+    "l20": [
+     15,
+     20
+    ],
+    "gameDate": "2026-12-02",
+    "opp": "MTL",
+    "pModel": 0.682,
+    "value": null,
+    "result": "DNP"
+   },
+   {
+    "league": "NHL",
+    "snapshotDate": "2026-12-02",
+    "pid": "3941973",
+    "name": "Anthony Cirelli",
+    "team": "TB",
+    "key": "assists",
+    "stat": "Assists",
+    "dir": "Under",
+    "line": 0.5,
+    "l5": [
+     5,
+     5
+    ],
+    "l10": [
+     7,
+     10
+    ],
+    "l20": [
+     14,
+     20
+    ],
+    "gameDate": "2026-12-02",
+    "opp": "MTL",
+    "pModel": 0.583,
     "value": null,
     "result": "DNP"
    }
