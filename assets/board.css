@@ -187,3 +187,4 @@ input[type="text"],input[type="search"],input[type="number"],textarea{-webkit-us
 .bshufflepanel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 12px 10px;margin:0 0 10px;box-shadow:var(--shadow)}
 .bshufflepanel .bshufflefilters{background:transparent;border:0;border-radius:0;box-shadow:none;margin:0;padding:10px 2px;min-height:44px}
 .bshufflepanel .bshufflebar{margin:0}
+.bshufflepanel .bshufflebar{background:transparent;border:0;box-shadow:none;padding:4px 2px 2px}
