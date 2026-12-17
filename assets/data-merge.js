@@ -1,4 +1,4 @@
-var DATA = {leagues: {}, fetchedAt: "2026-12-17T02:31:14+00:00"};
+var DATA = {leagues: {}, fetchedAt: "2026-12-17T08:46:58+00:00"};
 DATA.leagues.NBA = window.__DL_NBA; DATA.leagues.NBA.logsPrev = window.__DL_NBA_PREV;
 DATA.leagues.NFL = window.__DL_NFL; DATA.leagues.NFL.logsPrev = window.__DL_NFL_PREV;
 DATA.leagues.NHL = window.__DL_NHL; DATA.leagues.NHL.logsPrev = window.__DL_NHL_PREV;
