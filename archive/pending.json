@@ -2869,32 +2869,6 @@
   {
    "league": "NBA",
    "snapshotDate": "2026-12-25",
-   "pid": "3936299",
-   "name": "Jamal Murray",
-   "team": "DEN",
-   "key": "blocks",
-   "stat": "Blocks",
-   "dir": "Over",
-   "line": 0.5,
-   "l5": [
-    4,
-    5
-   ],
-   "l10": [
-    8,
-    10
-   ],
-   "l20": [
-    14,
-    20
-   ],
-   "gameDate": "2026-12-25",
-   "opp": "GS",
-   "pModel": 0.674
-  },
-  {
-   "league": "NBA",
-   "snapshotDate": "2026-12-25",
    "pid": "4433188",
    "name": "Devin Carter",
    "team": "BOS",
@@ -2943,32 +2917,6 @@
    "gameDate": "2026-12-25",
    "opp": "GS",
    "pModel": 0.6
-  },
-  {
-   "league": "NBA",
-   "snapshotDate": "2026-12-25",
-   "pid": "5175737",
-   "name": "Yaxel Lendeborg",
-   "team": "GS",
-   "key": "totalRebounds",
-   "stat": "Rebounds",
-   "dir": "Over",
-   "line": 6.5,
-   "l5": [
-    1,
-    5
-   ],
-   "l10": [
-    6,
-    10
-   ],
-   "l20": [
-    15,
-    20
-   ],
-   "gameDate": "2026-12-25",
-   "opp": "DEN",
-   "pModel": 0.596
   },
   {
    "league": "NFL",
@@ -51614,6 +51562,62 @@
     "opp": "BUF",
     "pModel": 0.617,
     "value": 0,
+    "result": "HIT"
+   },
+   {
+    "league": "NBA",
+    "snapshotDate": "2026-12-25",
+    "pid": "3936299",
+    "name": "Jamal Murray",
+    "team": "DEN",
+    "key": "blocks",
+    "stat": "Blocks",
+    "dir": "Over",
+    "line": 0.5,
+    "l5": [
+     4,
+     5
+    ],
+    "l10": [
+     8,
+     10
+    ],
+    "l20": [
+     14,
+     20
+    ],
+    "gameDate": "2026-12-25",
+    "opp": "GS",
+    "pModel": 0.674,
+    "value": 1,
+    "result": "HIT"
+   },
+   {
+    "league": "NBA",
+    "snapshotDate": "2026-12-25",
+    "pid": "5175737",
+    "name": "Yaxel Lendeborg",
+    "team": "GS",
+    "key": "totalRebounds",
+    "stat": "Rebounds",
+    "dir": "Over",
+    "line": 6.5,
+    "l5": [
+     1,
+     5
+    ],
+    "l10": [
+     6,
+     10
+    ],
+    "l20": [
+     15,
+     20
+    ],
+    "gameDate": "2026-12-25",
+    "opp": "DEN",
+    "pModel": 0.596,
+    "value": 7,
     "result": "HIT"
    }
   ]
